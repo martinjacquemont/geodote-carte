@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!--
+    SÉCURITÉ — politique de contenu (CSP)
+    Le navigateur n'autorise QUE : les fichiers de ce site, et les images de fond
+    de carte d'Esri. Aucun script externe, aucun script intégré à la page,
+    aucune connexion vers un autre serveur.
+  -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://server.arcgisonline.com; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+  <title>Géodote — Carte des mémoires de l'IFG</title>
+  <meta name="description" content="Géodote, association étudiante de l'Institut Français de Géopolitique : carte des sujets de mémoires de l'IFG." />
+
+  <link rel="stylesheet" href="leaflet.css" />
+  <link rel="stylesheet" href="MarkerCluster.css" />
+  <link rel="stylesheet" href="MarkerCluster.Default.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ====== EN-TÊTE ====== -->
+  <header class="site-header">
+    <div class="header-inner">
+
+      <a class="marque" href="https://geodote.fr/" title="Retour au site de Géodote">
+        <!-- Logo facultatif : dépose logo-geodote.png à la racine pour qu'il apparaisse -->
+        <img id="logo" class="marque-logo" src="logo-geodote.png" alt="" hidden />
+        <div class="marque-texte">
+          <h1 class="marque-nom">Géodote</h1>
+          <span class="marque-sous">Carte des mémoires de l'IFG</span>
+        </div>
+      </a>
+
+      <nav class="header-nav" aria-label="Navigation principale">
+        <button type="button" class="nav-btn active" data-vue="carte" aria-current="page">Carte</button>
+        <button type="button" class="nav-btn" data-vue="tableau">Tableau</button>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- ====== FILTRES PAR RÉGION (partagés entre la carte et le tableau) ====== -->
+  <div class="filtres-bar" id="filtres-bar">
+    <span class="filtres-label" id="filtres-label">Région</span>
+    <div class="filtres-boutons" id="filtres-boutons" role="group" aria-labelledby="filtres-label"></div>
+  </div>
+
+  <main class="contenu">
+
+    <!-- ====== VUE CARTE ====== -->
+    <section id="vue-carte" class="vue active" aria-label="Carte des mémoires">
+
+      <div class="legende">
+        <div class="legende-titre">Légende</div>
+        <div class="legende-item">
+          <span class="legende-dot dot-m1"></span>
+          <span><strong>M1</strong> · Master 1</span>
+        </div>
+        <div class="legende-item">
+          <span class="legende-dot dot-m2"></span>
+          <span><strong>M2</strong> · Master 2</span>
+        </div>
+      </div>
+
+      <div class="compteur" aria-live="polite">
+        <span id="compteur-nombre">0</span> mémoires affichés
+      </div>
+
+      <div id="map"></div>
+      <noscript><p class="noscript">Cette carte nécessite JavaScript pour s'afficher.</p></noscript>
+    </section>
+
+    <!-- ====== VUE TABLEAU ====== -->
+    <section id="vue-tableau" class="vue" aria-label="Liste des mémoires">
+      <div class="tableau-container">
+
+        <div class="tableau-toolbar">
+          <div class="tableau-toolbar-left">
+            <input type="search" id="tableau-recherche" class="tableau-recherche"
+                   placeholder="Rechercher un titre, un auteur, une ville, un pays…"
+                   aria-label="Rechercher dans les mémoires" autocomplete="off" maxlength="100" />
+            <span class="tableau-compteur" id="tableau-compteur" aria-live="polite">0 mémoire</span>
+          </div>
+
+          <div class="filtres-niveau" role="group" aria-label="Filtrer par niveau">
+            <button type="button" class="filtre-niveau-btn actif" data-niveau="tous">Tous</button>
+            <button type="button" class="filtre-niveau-btn" data-niveau="M1">
+              <span class="badge-inline m1">M1</span> Master 1
+            </button>
+            <button type="button" class="filtre-niveau-btn" data-niveau="M2">
+              <span class="badge-inline m2">M2</span> Master 2
+            </button>
+          </div>
+        </div>
+
+        <div class="tableau-scroll">
+          <table class="tableau">
+            <thead>
+              <tr>
+                <th scope="col" class="col-niveau"><button type="button" class="th-btn" data-col="statut">Niveau<span class="tri-fleche" aria-hidden="true"> ↕</span></button></th>
+                <th scope="col"><button type="button" class="th-btn" data-col="titre">Titre<span class="tri-fleche" aria-hidden="true"> ↕</span></button></th>
+                <th scope="col" class="col-auteur"><button type="button" class="th-btn" data-col="auteur">Auteur(e)<span class="tri-fleche" aria-hidden="true"> ↕</span></button></th>
+                <th scope="col" class="col-annee"><button type="button" class="th-btn" data-col="annee">Année<span class="tri-fleche" aria-hidden="true"> ↕</span></button></th>
+                <th scope="col" class="col-ville"><button type="button" class="th-btn" data-col="ville">Ville<span class="tri-fleche" aria-hidden="true"> ↕</span></button></th>
+                <th scope="col" class="col-pays"><button type="button" class="th-btn" data-col="pays">Pays<span class="tri-fleche" aria-hidden="true"> ↕</span></button></th>
+                <th scope="col" class="col-fiche"><span class="th-simple">Fiche</span></th>
+              </tr>
+            </thead>
+            <tbody id="tableau-body"></tbody>
+          </table>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script src="leaflet.js"></script>
+  <script src="leaflet.markercluster.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,567 @@
+/*
+  ====================================================
+  GÉODOTE — feuille de style
+  ====================================================
+  Direction artistique reprise de geodote.fr :
+  fond blanc, rouge bordeaux, courbes de niveau, titres à empattements.
+
+  Pour changer le bordeaux sur TOUT le site, modifie --bordeaux ci-dessous.
+*/
+
+/* ---------- Polices (fichiers .woff2 du site) ---------- */
+@font-face { font-family: 'Playfair Display'; font-weight: 700; font-style: normal; font-display: swap;
+  src: url('playfair-display-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Playfair Display'; font-weight: 800; font-style: normal; font-display: swap;
+  src: url('playfair-display-latin-800-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Playfair Display'; font-weight: 700; font-style: italic; font-display: swap;
+  src: url('playfair-display-latin-700-italic.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 400; font-style: normal; font-display: swap;
+  src: url('inter-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 500; font-style: normal; font-display: swap;
+  src: url('inter-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 600; font-style: normal; font-display: swap;
+  src: url('inter-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 700; font-style: normal; font-display: swap;
+  src: url('inter-latin-700-normal.woff2') format('woff2'); }
+
+/* ---------- Couleurs ---------- */
+:root {
+  --bordeaux:        #7a1f2e;   /* couleur principale */
+  --bordeaux-fonce:  #5b1421;   /* survol, texte accentué */
+  --bordeaux-teinte: #f8eff1;   /* fond très clair teinté */
+  --bordeaux-bord:   #e8d6da;   /* filets et bordures */
+
+  --m1: #7a1f2e;                /* pastilles Master 1 : bordeaux */
+  --m2: #2b6a78;                /* pastilles Master 2 : bleu-vert profond */
+
+  --encre:  #2b1d20;
+  --gris:   #6b5f62;
+  --blanc:  #ffffff;
+  --fond:   #fbf9f9;
+
+  --serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --sans:  'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --ombre: 0 4px 18px rgba(91, 20, 33, 0.14);
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { height: 100%; }
+
+body {
+  font-family: var(--sans);
+  color: var(--encre);
+  background: var(--fond);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+button { font-family: inherit; }
+
+:focus-visible {
+  outline: 3px solid rgba(122, 31, 46, 0.45);
+  outline-offset: 2px;
+}
+
+[hidden] { display: none !important; }
+
+/* ====================================================
+   EN-TÊTE — courbes de niveau en filigrane
+   ==================================================== */
+.site-header {
+  position: relative;
+  background: var(--blanc);
+  border-top: 4px solid var(--bordeaux);
+  border-bottom: 1px solid var(--bordeaux-bord);
+  z-index: 1000;
+  overflow: hidden;
+}
+
+.site-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('courbes.svg') center right / cover no-repeat;
+  opacity: 0.32;
+  -webkit-mask-image: linear-gradient(to right, transparent 20%, #000 80%);
+          mask-image: linear-gradient(to right, transparent 20%, #000 80%);
+  pointer-events: none;
+}
+
+.header-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 12px 28px;
+  min-height: 76px;
+}
+
+.marque {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.marque-logo { height: 46px; width: auto; display: block; }
+
+.marque-nom {
+  font-family: var(--serif);
+  font-weight: 800;
+  font-size: 30px;
+  line-height: 1;
+  letter-spacing: 0.2px;
+  color: var(--bordeaux);
+}
+
+.marque-sous {
+  display: block;
+  margin-top: 5px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--gris);
+}
+
+.header-nav { display: flex; gap: 8px; }
+
+.nav-btn {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1.5px solid var(--bordeaux);
+  color: var(--bordeaux);
+  padding: 8px 22px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.15s, color 0.15s;
+}
+
+.nav-btn:hover { background: var(--bordeaux-teinte); }
+
+.nav-btn.active {
+  background: var(--bordeaux);
+  color: var(--blanc);
+}
+
+/* ====================================================
+   FILTRES PAR RÉGION
+   ==================================================== */
+.filtres-bar {
+  background: var(--blanc);
+  border-bottom: 1px solid var(--bordeaux-bord);
+  padding: 10px 28px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.filtres-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--gris);
+  white-space: nowrap;
+}
+
+.filtres-boutons {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.filtre-btn {
+  background: var(--blanc);
+  border: 1px solid var(--bordeaux-bord);
+  color: var(--encre);
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.filtre-btn:hover { border-color: var(--bordeaux); color: var(--bordeaux); }
+
+.filtre-btn.actif {
+  background: var(--bordeaux);
+  border-color: var(--bordeaux);
+  color: var(--blanc);
+}
+
+/* ====================================================
+   VUES
+   ==================================================== */
+.contenu {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.vue { display: none; flex: 1; position: relative; min-height: 0; }
+.vue.active { display: flex; flex-direction: column; }
+
+/* ====================================================
+   CARTE
+   ==================================================== */
+#map {
+  flex: 1;
+  min-height: 420px;
+  background: #eceaea;      /* ne s'affiche que hors du monde : pas de répétition */
+  z-index: 1;
+}
+
+.noscript { padding: 40px; text-align: center; color: var(--gris); }
+
+.legende {
+  position: absolute;
+  bottom: 28px;
+  left: 16px;
+  z-index: 500;
+  background: var(--blanc);
+  border: 1px solid var(--bordeaux-bord);
+  border-radius: 10px;
+  padding: 12px 16px;
+  box-shadow: var(--ombre);
+  font-size: 13px;
+}
+
+.legende-titre {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--bordeaux);
+  margin-bottom: 8px;
+}
+
+.legende-item { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.legende-item:last-child { margin-bottom: 0; }
+
+.legende-dot {
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+.dot-m1 { background: var(--m1); }
+.dot-m2 { background: var(--m2); }
+
+.compteur {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 500;
+  background: var(--bordeaux);
+  color: var(--blanc);
+  border-radius: 999px;
+  padding: 7px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: var(--ombre);
+}
+#compteur-nombre { font-family: var(--serif); font-size: 18px; font-weight: 800; margin-right: 4px; }
+
+/* Boutons de zoom */
+.leaflet-bar a {
+  color: var(--bordeaux);
+  border-bottom-color: var(--bordeaux-bord);
+}
+.leaflet-bar a:hover { background: var(--bordeaux-teinte); color: var(--bordeaux-fonce); }
+.leaflet-container { font-family: var(--sans); }
+
+/* Regroupements de pastilles (couleurs Géodote) */
+.marker-cluster-small, .marker-cluster-medium, .marker-cluster-large {
+  background-color: rgba(122, 31, 46, 0.22);
+}
+.marker-cluster-small div, .marker-cluster-medium div, .marker-cluster-large div {
+  background-color: rgba(122, 31, 46, 0.88);
+  color: var(--blanc);
+  font-family: var(--sans);
+  font-weight: 700;
+}
+
+/* ====================================================
+   FICHE D'UN MÉMOIRE (affichée au survol d'une pastille)
+   ==================================================== */
+.leaflet-popup-content-wrapper {
+  border-radius: 10px;
+  box-shadow: 0 6px 24px rgba(91, 20, 33, 0.25);
+  padding: 0;
+  overflow: hidden;
+}
+.leaflet-popup-content { margin: 0; width: 290px !important; }
+
+.popup-bandeau {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  color: var(--blanc);
+  font-size: 12px;
+}
+.popup-bandeau.m1 { background: var(--m1); }
+.popup-bandeau.m2 { background: var(--m2); }
+
+.popup-badge {
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.25);
+  padding: 2px 9px;
+  border-radius: 999px;
+  letter-spacing: 0.5px;
+}
+
+.popup-corps { padding: 14px 16px 16px; }
+
+.popup-titre {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.35;
+  color: var(--encre);
+  margin-bottom: 10px;
+}
+
+.popup-auteur {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--bordeaux);
+  margin: -4px 0 8px;
+}
+
+.popup-tag {
+  font-size: 12.5px;
+  color: var(--gris);
+  line-height: 1.5;
+}
+
+/* Lien vers la fiche du mémoire sur le site Omeka de l'IFG */
+.popup-lien {
+  display: block;
+  margin-top: 12px;
+  padding: 8px 12px;
+  text-align: center;
+  border-radius: 999px;
+  background: var(--bordeaux);
+  color: var(--blanc) !important;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+.popup-lien:hover { background: var(--bordeaux-fonce); }
+.popup-lien.m2 { background: var(--m2); }
+.popup-lien.m2:hover { background: #1f4f5a; }
+
+/* ====================================================
+   TABLEAU
+   ==================================================== */
+#vue-tableau { background: var(--fond); overflow: hidden; }
+
+.tableau-container {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  padding: 16px 28px 20px;
+  gap: 12px;
+}
+
+.tableau-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: var(--blanc);
+  border: 1px solid var(--bordeaux-bord);
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+
+.tableau-toolbar-left { display: flex; align-items: center; gap: 14px; flex: 1; flex-wrap: wrap; }
+
+.tableau-recherche {
+  flex: 1;
+  min-width: 220px;
+  max-width: 400px;
+  border: 1px solid var(--bordeaux-bord);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--encre);
+}
+.tableau-recherche:focus { outline: none; border-color: var(--bordeaux); box-shadow: 0 0 0 3px rgba(122, 31, 46, 0.14); }
+
+.tableau-compteur { font-size: 13px; color: var(--gris); white-space: nowrap; }
+
+.filtres-niveau { display: flex; gap: 6px; }
+
+.filtre-niveau-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--blanc);
+  border: 1px solid var(--bordeaux-bord);
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--encre);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.filtre-niveau-btn:hover { border-color: var(--bordeaux); color: var(--bordeaux); }
+.filtre-niveau-btn.actif { background: var(--bordeaux); border-color: var(--bordeaux); color: var(--blanc); }
+
+.badge-inline {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 1px 7px;
+  border-radius: 999px;
+  color: var(--blanc);
+}
+.badge-inline.m1 { background: var(--m1); }
+.badge-inline.m2 { background: var(--m2); }
+.filtre-niveau-btn.actif .badge-inline { box-shadow: 0 0 0 1.5px var(--blanc); }
+
+.tableau-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  background: var(--blanc);
+  border: 1px solid var(--bordeaux-bord);
+  border-radius: 12px;
+  box-shadow: var(--ombre);
+}
+
+.tableau { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+
+.tableau thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--bordeaux);
+  color: var(--blanc);
+  text-align: left;
+  padding: 0;
+}
+
+.th-btn {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: inherit;
+  text-align: left;
+  padding: 12px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.th-btn:hover, .th-btn.actif { background: var(--bordeaux-fonce); }
+.th-btn:focus-visible { outline-color: var(--blanc); outline-offset: -3px; }
+.tri-fleche { font-size: 10px; opacity: 0.8; }
+
+.col-niveau { width: 92px; }
+.col-auteur { width: 190px; }
+.col-annee  { width: 86px; }
+.col-ville  { width: 150px; }
+.col-pays   { width: 150px; }
+.col-fiche  { width: 110px; }
+
+.th-simple {
+  display: block;
+  padding: 12px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+
+.tableau tbody tr { border-bottom: 1px solid #f0e6e8; }
+.tableau tbody tr:nth-child(even) { background: #fdfbfb; }
+.tableau tbody tr:hover { background: var(--bordeaux-teinte); }
+
+.tableau td { padding: 10px 14px; vertical-align: middle; }
+
+.td-titre {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 14.5px;
+  line-height: 1.35;
+}
+
+.td-auteur { font-size: 13px; color: var(--encre); }
+
+.lien-fiche {
+  display: inline-block;
+  padding: 3px 12px;
+  border: 1.5px solid var(--bordeaux);
+  border-radius: 999px;
+  color: var(--bordeaux);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+.lien-fiche:hover { background: var(--bordeaux); color: var(--blanc); }
+.td-sans-fiche { color: #bdb1b4; }
+
+.td-vide { text-align: center; color: var(--gris); padding: 36px 14px !important; }
+
+.badge {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 9px;
+  border-radius: 999px;
+  color: var(--blanc);
+}
+.badge.m1 { background: var(--m1); }
+.badge.m2 { background: var(--m2); }
+
+/* ====================================================
+   MESSAGE D'ERREUR
+   ==================================================== */
+.erreur-donnees {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px;
+  background: var(--blanc);
+  color: var(--gris);
+}
+.erreur-donnees h2 { font-family: var(--serif); color: var(--bordeaux); margin-bottom: 8px; }
+
+/* ====================================================
+   MOBILE
+   ==================================================== */
+@media (max-width: 720px) {
+  .header-inner { padding: 10px 16px; }
+  .marque-nom { font-size: 25px; }
+  .marque-sous { font-size: 10px; letter-spacing: 1px; }
+  .filtres-bar { padding: 8px 16px; align-items: flex-start; flex-direction: column; gap: 6px; }
+  .tableau-container { padding: 12px 12px 16px; }
+  .tableau thead th.col-ville, .tableau td.td-ville,
+  .tableau thead th.col-auteur, .tableau td.td-auteur { display: none; }
+  .legende { bottom: 22px; left: 10px; padding: 9px 12px; }
+  .compteur { top: 10px; right: 10px; }
+}
